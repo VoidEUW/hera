@@ -411,6 +411,7 @@
 					profileId={session.chat?.profile_id ?? null}
 					providers={workspace.providers}
 					activeProvider={workspace.activeProvider}
+					admin={workspace.account?.role === 'admin'}
 					servers={workspace.servers}
 					chatSkills={session.chat?.pinned_skills ?? []}
 					onsend={(text, files) => session.send(text, files)}

@@ -32,6 +32,10 @@ export const t = {
 		stop: 'Stop',
 		hint: 'Enter to send, Shift+Enter for a new line',
 		model: 'Model',
+		modelAdminOnly: 'Only an admin can change the model',
+		/** What the composer's read-only model chip says to a screen reader: the name on it,
+		 * and why it cannot be operated. The disabled state alone does not say who can. */
+		modelReadOnly: (name: string) => `Model: ${name}. Only an admin can change the model`,
 		profile: 'Profile',
 		noModel: 'No model',
 		skillCount: (n: number) => `${n} ${n === 1 ? 'skill' : 'skills'}`,

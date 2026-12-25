@@ -55,6 +55,7 @@
 			profileId={workspace.activeProfile?.id ?? null}
 			providers={workspace.providers}
 			activeProvider={workspace.activeProvider}
+			admin={workspace.account?.role === 'admin'}
 			servers={workspace.servers}
 			chatSkills={workspace.pendingSkills}
 			onsend={start}
