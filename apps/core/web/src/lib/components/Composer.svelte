@@ -16,7 +16,10 @@
 	 *
 	 * **Reasoning** reads and writes the active model's own options (ADR 18), in whichever shape
 	 * the server says this model has (`thinking_shape`): a level picker, an on/off chip, a token
-	 * budget, or nothing — global, like the model beside it.
+	 * budget, or nothing — global, like the model beside it. **Both are the admin's**: changing
+	 * the model or its options writes the instance's `config.toml` (ADR 27, ADR 28) and the
+	 * provider routes answer 403 to anybody else, so an admin gets those controls and a user gets
+	 * the model's name read-only. A control whose every use ends in a refusal is not offered.
 	 *
 	 * How full the context window is lives in the top bar now: it describes the chat, not the
 	 * message being typed. `/commands` are left in the text on purpose: the router strips them
@@ -57,6 +60,9 @@
 		profileId?: string | null;
 		providers?: Provider[];
 		activeProvider?: string;
+		/** Whether this person is an admin: the model picker and the reasoning controls write the
+		 * instance's model configuration (ADR 27) and are drawn for nobody else. */
+		admin?: boolean;
 		servers?: Server[];
 		/** Skills pinned to this conversation. On the start screen, the workspace's pending pins. */
 		chatSkills?: string[] | null;
@@ -81,6 +87,7 @@
 		profileId = null,
 		providers = [],
 		activeProvider = '',
+		admin = false,
 		servers = [],
 		chatSkills = null,
 		onsend,
@@ -293,7 +300,7 @@
 
 		<span class="space" aria-hidden="true"></span>
 
-		{#if activeEntry && activeModel}
+		{#if admin && activeEntry && activeModel}
 			{#if shape === 'values'}
 				<Selector
 					look="chip"
@@ -373,6 +380,7 @@
 			<ModelSelector
 				{providers}
 				{activeProvider}
+				{admin}
 				onmodel={(provider, model) => onmodel?.(provider, model)}
 				onsettings={() => onsettings?.('models')}
 			/>
